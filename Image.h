@@ -1,7 +1,7 @@
+#pragma once
 #include <vector>
 #include <string>
 #include <fstream>
-#include <iostream>
 using namespace std;
 
 struct Header {
@@ -26,3 +26,16 @@ struct Pixel {
   unsigned char red;
 };
 
+
+class Image {
+  private:
+    string imageName;
+    ifstream fileStream;
+
+  public:
+    Header header;
+    vector<Pixel> pixels;
+    Image();
+    void read(const string& inName);
+    void write(const string& outName);
+};
