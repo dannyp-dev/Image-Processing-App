@@ -4,6 +4,7 @@
 #include <fstream>
 using namespace std;
 
+#pragma pack(push, 1) 
 struct Header {
   char idLength;
   char colorMapType;
@@ -18,7 +19,7 @@ struct Header {
   char bitsPerPixel;
   char imageDescriptor;
 };
-
+#pragma pack(pop)
 
 struct Pixel {
   unsigned char blue;
@@ -28,14 +29,26 @@ struct Pixel {
 
 
 class Image {
-  private:
+private:
     string imageName;
-    ifstream fileStream;
+    
 
-  public:
+public:
     Header header;
     vector<Pixel> pixels;
     Image();
     void read(const string& inName);
     void write(const string& outName);
+
+    Image Multiply(const Image& topLayer) const;
+    Image Subtract(const Image& topLayer) const;
+    Image Screen(const Image& topLayer) const;
+    Image Overlay(const Image& topLayer) const;
+    
+    void AddToChannel(int r, int g, int b);
+    void ScaleChannel(float r, float g, float b);
+    
+    void SplitChannels(Image& rOut, Image& gOut, Image& bOut) const;
+    static Image CombineChannels(const Image& rLayer, const Image& gLayer, const Image& bLayer);
+    void Rotate180();
 };
