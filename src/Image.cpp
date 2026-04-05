@@ -85,13 +85,12 @@ Image Image::Screen(const Image& topLayer) const {
     return result;
 }
 
-Image Image::Overlay(const Image& topLayer) const {
+Image Image::Overlay(const Image& bottomLayer) const {
     Image result = *this;
     for (size_t i = 0; i < pixels.size(); i++) {
-        // Using our new helper function instead of a lambda
-        result.pixels[i].red = calculateOverlay(this->pixels[i].red, topLayer.pixels[i].red);
-        result.pixels[i].green = calculateOverlay(this->pixels[i].green, topLayer.pixels[i].green);
-        result.pixels[i].blue = calculateOverlay(this->pixels[i].blue, topLayer.pixels[i].blue);
+        result.pixels[i].red = calculateOverlay(bottomLayer.pixels[i].red, this->pixels[i].red);
+        result.pixels[i].green = calculateOverlay(bottomLayer.pixels[i].green, this->pixels[i].green);
+        result.pixels[i].blue = calculateOverlay(bottomLayer.pixels[i].blue, this->pixels[i].blue);
     }
     return result;
 }
